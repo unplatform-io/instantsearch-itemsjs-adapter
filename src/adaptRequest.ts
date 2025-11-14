@@ -82,25 +82,26 @@ export function adaptNumericFilters(ranges) {
   ranges.map((range) => {
     // ['price<=10', 'price', '<=', '10']
     const [, field, operator, value] = parseRange(range);
-
+    // Ensure we're comparing numbers with numbers and not numbers with strings
+    const numericValue = Number(value);
     switch (operator) {
       case "<":
-        filters.push((item) => item[field] < value);
+        filters.push((item) => item[field] < numericValue);
         break;
       case "<=":
-        filters.push((item) => item[field] <= value);
+        filters.push((item) => item[field] <= numericValue);
         break;
       case "=":
-        filters.push((item) => item[field] == value); // Needs to be comparison operator "=="
+        filters.push((item) => item[field] === numericValue);
         break;
       case "!=":
-        filters.push((item) => item[field] != value);
+        filters.push((item) => item[field] !== numericValue);
         break;
       case ">":
-        filters.push((item) => item[field] > value);
+        filters.push((item) => item[field] > numericValue);
         break;
       case ">=":
-        filters.push((item) => item[field] >= value);
+        filters.push((item) => item[field] >= numericValue);
         break;
     }
   });
